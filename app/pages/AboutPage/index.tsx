@@ -13,7 +13,7 @@ const About = (props: Props) => {
     <>
       <Hero />
       <Founders />
-      <Team />
+      {featureFlags.enableTeamPhotos && <Team />}
       <ScrollingTextAnimationSection />
       <TechnologyPlusPeople />
       {featureFlags.enableFounderVideos && <FounderMessage />}
