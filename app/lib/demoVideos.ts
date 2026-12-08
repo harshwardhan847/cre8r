@@ -1,4 +1,4 @@
-const DEMO_VIDEO_BASE = "https://ylytic.s3.ap-south-1.amazonaws.com/demo_videos";
+const DEMO_VIDEO_BASE = "/video_assets/demo_videos";
 
 export type DemoVideo = {
   title: string;
