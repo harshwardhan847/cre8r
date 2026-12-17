@@ -120,6 +120,7 @@ const Footer = () => {
             <div className="flex flex-col gap-3">
               {[
                 { label: "Home", to: "/" },
+                { label: "Platform", to: "/platform" },
                 { label: "Product", to: "/product" },
                 { label: "For Influencers", to: "/influencer" },
                 ...(featureFlags.enableCaseStudies ? [{ label: "Case Studies", to: "/case-studies" }] : []),

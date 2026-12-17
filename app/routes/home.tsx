@@ -18,7 +18,7 @@ export async function loader() {
 }
 
 const DESCRIPTION =
-  `Search ${STATS.CREATORS} creator profiles with AI, run campaigns with hundreds of creators, and track views and comment sentiment on one platform. ${STATS.CAMPAIGNS} campaigns for ${STATS.BRANDS} brands.`;
+  `Creator discovery, UGC and influencer campaigns, AI content and paid amplification, run end to end on our own platform. ${STATS.CAMPAIGNS} campaigns for ${STATS.BRANDS} brands.`;
 
 export function meta() {
   return seo({

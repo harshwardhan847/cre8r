@@ -4,9 +4,7 @@ import { Button } from "~/components/ui/button";
 import { CTA, ELIGIBILITY, STATS } from "~/constants";
 import VideoExample from "./VideoExample";
 
-type Props = {};
-
-const Header = (props: Props) => {
+const Header = () => {
   return (
     <header className="w-full mx-auto mt-24 flex flex-col items-center justify-start px-4 md:pt-12 relative md:min-h-[80vh]">
       <div className="w-full absolute -top-20 left-0 scale-100 hue-rotate-180 h-full z-0">
@@ -20,16 +18,17 @@ const Header = (props: Props) => {
         />
       </div>
       <div className="flex flex-col gap-4 z-10 items-center justify-center">
-        {/* header heading */}
-        <p className="eyebrow">AI creator marketing platform</p>
+        <p className="eyebrow text-center">
+          Creator discovery, activation &amp; attribution
+        </p>
         <h1 className="h1 text-center font-semibold leading-[1.15] max-w-4xl text-balance">
-          Find, activate and measure creators on one platform
+          Turn creator collaborations into traffic, conversions and sales
         </h1>
         <h2 className="body-lg max-w-2xl text-center text-pretty">
-          Cre8r.ai searches {STATS.CREATORS} Instagram and YouTube creator profiles
-          with AI, runs campaigns with one creator or five hundred, and tracks
-          views, reach and comment sentiment in one dashboard. Our campaign team
-          steps in when you want us to run it.
+          We find the right creators from {STATS.CREATORS} profiles, run paid,
+          barter and UGC campaigns, produce AI creator videos and amplify the
+          best content with paid media. One team runs it end to end, and you see
+          every result on one dashboard.
         </h2>
         <div className="flex flex-col items-center gap-2 w-full">
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -39,14 +38,20 @@ const Header = (props: Props) => {
               </a>
             </Button>
             <Button variant="outline" className="h-12 px-6 font-normal" size={"lg"} asChild>
-              <Link to="/influencer">
-                I'm a creator
+              <a href="#services">
+                See what we do
                 <ArrowRight className="ml-1 w-4 h-4" />
-              </Link>
+              </a>
             </Button>
           </div>
           <p className="text-xs w-full mt-2 font-medium text-center text-muted-foreground">
-            Campaigns live in {ELIGIBILITY.CAMPAIGN_TIMELINE} · No subscription
+            Campaigns live in {ELIGIBILITY.CAMPAIGN_TIMELINE} · No subscription ·{" "}
+            <Link
+              to="/influencer"
+              className="underline underline-offset-4 hover:text-foreground transition-colors"
+            >
+              I'm a creator
+            </Link>
           </p>
         </div>
       </div>

@@ -106,14 +106,53 @@ export const CAMPAIGN_VIDEOS = [
   { url: "https://www.youtube.com/embed/8qNf9_hYSkA", brand: "Fortune" },
 ];
 
-/** Client logos shown in the homepage marquee. */
+/**
+ * Client logos, shown in the logo marquee on the homepage and platform page.
+ *
+ * Every file is trimmed tight to the mark (no padding), and `width`/`height`
+ * are its intrinsic pixel size. The marquee uses the ratio to give each logo
+ * the same visual area, so a square mark (MG) and a wide wordmark (Drivefitt)
+ * read at a similar weight. Add a logo by dropping a trimmed WebP in
+ * public/brands and listing its real dimensions here.
+ */
 export const BRAND_LOGOS = [
-  { name: "Bontress Pro", src: "/brands/Bontress Pro.png" },
-  { name: "Fortune", src: "/brands/Fortune.png" },
-  { name: "IDFC Bank", src: "/brands/IDFC bank.png" },
-  { name: "Reebok", src: "/brands/Reebok Logo.jpg" },
-  { name: "Reequil", src: "/brands/Reequil.png" },
-];
+  { name: "Reebok", src: "/brands/reebok.webp", width: 396, height: 200 },
+  { name: "Tata Motors", src: "/brands/tata-motors.webp", width: 288, height: 200 },
+  { name: "MG Motor", src: "/brands/mg.webp", width: 201, height: 200 },
+  { name: "Hyundai", src: "/brands/hyundai.webp", width: 338, height: 200 },
+  { name: "John Deere", src: "/brands/john-deere.webp", width: 299, height: 200 },
+  { name: "Dam Good Fish", src: "/brands/dam-good-fish.webp", width: 424, height: 184 },
+  { name: "Narayana Health", src: "/brands/narayana-health.webp", width: 480, height: 192 },
+  { name: "Dylect", src: "/brands/dylect.webp", width: 480, height: 170 },
+  { name: "Fortune", src: "/brands/fortune.webp", width: 480, height: 154 },
+  { name: "Tanishq", src: "/brands/tanishq.webp", width: 306, height: 200 },
+  { name: "The Sock Street", src: "/brands/the-sock-street.webp", width: 480, height: 152 },
+  { name: "Kärcher", src: "/brands/karcher.webp", width: 480, height: 127 },
+  { name: "MakeMyTrip", src: "/brands/makemytrip.webp", width: 480, height: 155 },
+  { name: "Zoho", src: "/brands/zoho.webp", width: 480, height: 166 },
+  { name: "Re'equil", src: "/brands/reequil.webp", width: 480, height: 123 },
+  { name: "Sri Mandir", src: "/brands/sri-mandir.webp", width: 181, height: 200 },
+  { name: "PVR Cinemas", src: "/brands/pvr-cinemas.webp", width: 231, height: 200 },
+  { name: "Kaya", src: "/brands/kaya.webp", width: 401, height: 200 },
+  { name: "Lacto Calamine", src: "/brands/lacto-calamine.webp", width: 477, height: 200 },
+  { name: "Marico", src: "/brands/marico.webp", width: 238, height: 200 },
+  { name: "Piramal", src: "/brands/piramal.webp", width: 437, height: 200 },
+  { name: "Kurlon", src: "/brands/kurlon.webp", width: 480, height: 131 },
+  { name: "Saltpetre", src: "/brands/saltpetre.webp", width: 242, height: 200 },
+  { name: "Namaste India", src: "/brands/namaste-india.webp", width: 273, height: 200 },
+  { name: "Sanfe", src: "/brands/sanfe.webp", width: 422, height: 116 },
+  { name: "Louis Philippe", src: "/brands/louis-philippe.webp", width: 480, height: 119 },
+  { name: "Euler Motors", src: "/brands/euler.webp", width: 477, height: 200 },
+  { name: "Subway", src: "/brands/subway.webp", width: 480, height: 98 },
+  { name: "Mova", src: "/brands/mova.webp", width: 480, height: 113 },
+  { name: "Peter England", src: "/brands/peter-england.webp", width: 430, height: 200 },
+  { name: "Planet Fashion", src: "/brands/planet-fashion.webp", width: 424, height: 200 },
+  { name: "EKA Mobility", src: "/brands/eka.webp", width: 480, height: 197 },
+  { name: "Canon", src: "/brands/canon.webp", width: 480, height: 101 },
+  { name: "Drivefitt", src: "/brands/drivefitt.webp", width: 480, height: 73 },
+  { name: "IDFC First Bank", src: "/brands/idfc-first-bank.webp", width: 334, height: 119 },
+  { name: "Bontress Pro", src: "/brands/bontress-pro.webp", width: 368, height: 114 },
+] as const;
 
 export const CONSTANTS = {
   CALENDLY_URL,

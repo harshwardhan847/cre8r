@@ -264,6 +264,11 @@ body {
     will-change: transform;
   }
 
+  /* A second row running the other way (the logo wall uses two). */
+  .marquee-track[data-direction="reverse"] {
+    animation-direction: reverse;
+  }
+
   /* Off-screen (`data-play="paused"`, set by an IntersectionObserver), hovered
      or focused: stop the animation and release the compositor layer, so a
      marquee nobody is looking at costs nothing. */

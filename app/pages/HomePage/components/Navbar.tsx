@@ -122,6 +122,21 @@ const Navbar = (props: Props) => {
             <Link to="/">Home</Link>
           </Button>
 
+          {/* Platform Link */}
+          <Button
+            variant="ghost"
+            size="lg"
+            className={cn(
+              "font-normal h-10 text-sm relative",
+              isActive("/platform")
+                ? "text-foreground after:absolute after:bottom-0.5 after:left-3 after:right-3 after:h-0.5 after:bg-foreground after:rounded-full"
+                : "text-muted-foreground hover:text-foreground"
+            )}
+            asChild
+          >
+            <Link to="/platform">Platform</Link>
+          </Button>
+
           {/* Product Dropdown */}
           <div
             className="relative"
@@ -450,6 +465,17 @@ const Navbar = (props: Props) => {
                 asChild
               >
                 <Link to="/">Home</Link>
+              </Button>
+              <Button
+                variant="ghost"
+                size="lg"
+                className={cn(
+                  "w-full justify-start font-normal h-11 text-base",
+                  isActive("/platform") ? "text-foreground" : "text-muted-foreground"
+                )}
+                asChild
+              >
+                <Link to="/platform">Platform</Link>
               </Button>
 
               {mobileSections.map((section) => (

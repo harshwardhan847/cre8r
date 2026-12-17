@@ -19,6 +19,7 @@ const CLIENT_DIR = "build/client";
 /** Page weighting for the sitemap. Longest matching prefix wins. */
 const PRIORITY = [
   ["/", 1.0],
+  ["/platform", 0.9],
   ["/product", 0.9],
   ["/influencer", 0.9],
   ["/blog", 0.8],
@@ -36,7 +37,7 @@ const PRIORITY = [
 
 /** Grouping and ordering for llms.txt. */
 const SECTIONS = [
-  { title: "Platform", paths: ["/", "/product", "/product/"] },
+  { title: "Platform", paths: ["/", "/platform", "/product", "/product/"] },
   { title: "For creators", paths: ["/influencer", "/barter-collabs"] },
   { title: "Answers", paths: ["/faq-brands", "/faq-influencers", "/blog"] },
   { title: "Company", paths: ["/about-us", "/contact-us", "/hiring", "/demo"] },

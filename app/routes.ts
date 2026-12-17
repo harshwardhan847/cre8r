@@ -12,6 +12,7 @@ export default [
   route("/faq-influencers", "routes/faq-influencers.tsx"),
   route("/influencer", "routes/influencer.tsx"),
   route("/influencer-sign-up", "routes/influencer-sign-up.tsx"),
+  route("/platform", "routes/platform.tsx"),
   route("/product", "routes/product.tsx"),
   route("/product/discovery", "routes/product-discovery.tsx"),
   route("/product/execution", "routes/product-execution.tsx"),
