@@ -121,6 +121,7 @@ const Footer = () => {
               {[
                 { label: "Home", to: "/" },
                 { label: "Platform", to: "/platform" },
+                { label: "How it works", to: "/how-it-works" },
                 { label: "Product", to: "/product" },
                 { label: "For Influencers", to: "/influencer" },
                 ...(featureFlags.enableCaseStudies ? [{ label: "Case Studies", to: "/case-studies" }] : []),

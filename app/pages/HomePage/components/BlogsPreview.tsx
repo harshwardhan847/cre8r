@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
-import { Button } from "~/components/ui/button";
 import {
   LATEST_POSTS_COUNT,
   formatBlogDate,
@@ -9,6 +8,7 @@ import {
 } from "~/lib/blog";
 import { useFreshData } from "~/lib/use-fresh-data";
 import { STATS } from "~/constants";
+import { cn } from "~/lib/utils";
 
 const fetchLatestPosts = async (signal: AbortSignal) =>
   (await getPostsPage({ limit: LATEST_POSTS_COUNT }, { signal })).posts;
@@ -21,57 +21,82 @@ const BlogsPreview = ({ posts: prerenderedPosts }: BlogsPreviewProps) => {
   const posts = useFreshData(prerenderedPosts, fetchLatestPosts);
   if (posts.length === 0) return null;
 
+  const [featured, ...rest] = posts;
+
   return (
-    <div className="w-full py-12 md:py-24 bg-background flex flex-col items-center justify-center border-t border-border/10">
-      <div className="container px-4 md:px-8 mx-auto flex flex-col gap-6 md:gap-8 max-w-7xl">
-        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
-          <div className="max-w-2xl">
-            <h2 className="h2">Playbooks from {STATS.CAMPAIGNS} campaigns</h2>
-            <p className="text-muted-foreground mt-2 text-base md:text-lg">Creator selection, fake-follower checks, regional activations and ASCI rules for brand teams in India.</p>
+    <section className="w-full border-t border-border/10 bg-background py-12 md:py-20">
+      <div className="container mx-auto flex max-w-6xl flex-col gap-8 px-4 md:gap-10 md:px-8">
+        <div className="flex items-end justify-between gap-4">
+          <div className="flex flex-col gap-3">
+            <p className="eyebrow">Playbooks</p>
+            <h2 className="h2 text-balance">Lessons from {STATS.CAMPAIGNS} campaigns</h2>
           </div>
-          <Button variant="outline" size="lg" className="rounded-full shrink-0" asChild>
-            <Link to="/blog">View All Posts</Link>
-          </Button>
+          <Link
+            to="/blog"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
+          >
+            All posts
+            <ArrowRight className="size-4" />
+          </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 mt-4 md:mt-8">
-          {posts.map((blog) => (
-            <Link
-              key={blog.id}
-              to={`/blog/${blog.slug}`}
-              className="group relative rounded-3xl overflow-hidden shadow-sm border border-border/40 bg-white hover:shadow-xl hover:border-primary/20 transition-all duration-300 flex flex-col h-full"
-            >
-              <div className="aspect-[16/10] w-full bg-neutral-100 overflow-hidden relative">
-                <img
-                  src={blog.image}
-                  alt={blog.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div>
-              <div className="p-5 md:p-8 flex flex-col flex-1 gap-3 md:gap-4">
-                <div className="flex items-center gap-3 text-xs font-semibold tracking-wide text-muted-foreground/80 uppercase">
-                  <span>{formatBlogDate(blog.publishedAt)}</span>
-                  <span className="w-1 h-1 rounded-full bg-border" />
-                  <span>{blog.author}</span>
-                </div>
-                <h3 className="h3 group-hover:text-primary transition-colors line-clamp-3">
-                  {blog.title}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3 flex-1">
-                  {blog.excerpt}
-                </p>
+        {/* One featured post with its title over the cover, the rest as
+            compact image-led rows beside it. No excerpts: the title and
+            picture carry it. */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
+          <Link
+            to={`/blog/${featured.slug}`}
+            className={cn(
+              "group relative isolate flex min-h-80 overflow-hidden rounded-2xl bg-neutral-900 lg:min-h-96",
+              rest.length > 0 ? "lg:col-span-3" : "lg:col-span-5",
+            )}
+          >
+            <img
+              src={featured.image}
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 -z-10 h-full w-full object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-black/20 to-transparent" />
+            <div className="mt-auto flex flex-col gap-2 p-6 text-white md:p-8">
+              <span className="text-xs font-medium uppercase tracking-wider text-white/70">
+                {formatBlogDate(featured.publishedAt)}
+              </span>
+              <h3 className="h3 line-clamp-3 text-balance">{featured.title}</h3>
+            </div>
+          </Link>
 
-                <div className="flex items-center gap-2 text-primary text-sm font-semibold mt-4 group-hover:gap-3 transition-all duration-300">
-                  Read Article <ArrowRight className="w-4 h-4" />
+          {rest.length > 0 && (
+          <div className="flex flex-col gap-4 lg:col-span-2">
+            {rest.map((blog) => (
+              <Link
+                key={blog.id}
+                to={`/blog/${blog.slug}`}
+                className="group flex flex-1 items-center gap-4 rounded-2xl border border-border/10 bg-white p-3 shadow-sm transition-shadow hover:shadow-md"
+              >
+                <div className="aspect-square w-24 shrink-0 overflow-hidden rounded-xl bg-neutral-100 sm:w-28">
+                  <img
+                    src={blog.image}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
-              </div>
-            </Link>
-          ))}
+                <div className="flex min-w-0 flex-col gap-1.5 pr-2">
+                  <span className="text-xs text-muted-foreground">
+                    {formatBlogDate(blog.publishedAt)}
+                  </span>
+                  <h3 className="line-clamp-3 text-sm font-medium leading-snug group-hover:underline md:text-base">
+                    {blog.title}
+                  </h3>
+                </div>
+              </Link>
+            ))}
+          </div>
+          )}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

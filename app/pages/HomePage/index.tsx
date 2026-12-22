@@ -2,16 +2,13 @@ import { featureFlags } from "../../featureFlags";
 import type { BlogCard } from "~/lib/blog";
 import Brands from "./components/Brands";
 import EmailCard from "./components/EmailCard";
+import Explore from "./components/Explore";
 import Header from "./components/Header";
 import CaseStudiesPreview from "./components/CaseStudiesPreview";
 import BlogsPreview from "./components/BlogsPreview";
-import HomeFaq from "./components/HomeFaq";
-import Hyperlocal from "./components/Hyperlocal";
-import Industries from "./components/Industries";
 import Services from "./components/Services";
 import Technology from "./components/Technology";
 import VideoCarousel from "./components/VideoCarousel";
-import Workflow from "./components/Workflow";
 
 type Props = {
   latestPosts: BlogCard[];
@@ -19,8 +16,9 @@ type Props = {
 
 /**
  * The homepage is the brand-facing landing page: what Cre8r does, who it has
- * done it for and how a campaign runs. The product walkthrough (demos, the
- * platform video, module detail) lives on /platform.
+ * done it for and the platform behind it. The detail (the six-step process,
+ * scaled activations, industries, FAQs) lives on /how-it-works, linked from
+ * the Explore cards; the product walkthrough lives on /platform.
  */
 const Home = ({ latestPosts }: Props) => {
   return (
@@ -32,11 +30,8 @@ const Home = ({ latestPosts }: Props) => {
       <Services />
       <Technology />
       {/* <VideoCarousel /> */}
-      <Workflow />
-      <Hyperlocal />
-      <Industries />
+      <Explore />
       {featureFlags.enableCaseStudies && <CaseStudiesPreview />}
-      <HomeFaq />
       <BlogsPreview posts={latestPosts} />
       {/* <EmailCard /> */}
     </>
